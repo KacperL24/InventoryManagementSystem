@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+  <h1>INVENTORY MANAGEMENT SYSTEM</h1>
+</header>
+
+<button onclick="window.location.href='/home'">GO BACK</button>
+
+<div style="display: flex; justify-content: center">
+  <div id="createbox" style="text-align: center">
+    <h3>ADD NEW ITEM</h3>
+    <form action="/home/newitem" method="POST" autocomplete="off">
+      <p>Code:
+        <input type="number" name="code" required></p>
+
+      <p>Name:
+        <input type="text" name="name" required></p>
+
+      <p>Weight (KG):
+        <input type="number" step="0.01" name="weight" required></p>
+
+      <input type="submit" value="SUBMIT">
+    </form>
+  </div>
+</div>
+</body>
+</html>
