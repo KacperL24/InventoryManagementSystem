@@ -1,5 +1,5 @@
 body {
-    background-color: #bfb66d;
+    background-color: #799c8e;
     margin: 0;
     padding: 0;
 }
@@ -23,12 +23,32 @@ h3 {
     font-family: Bahnschrift;
 }
 
-p, input {
+p, input, li {
     font-family: Bahnschrift;
     margin: 5px;
 }
 
-button {
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+li {
+    display: block;
+    margin: 0 10px;
+}
+
+th, tr {
+    font-family: Bahnschrift;
+}
+
+button:hover {
+    background-color: grey;
+}
+
+.interfaceButton {
     font-family: Bahnschrift;
     font-size: 30px;
     padding-top: 100px;
@@ -38,12 +58,18 @@ button {
     border-radius: 20px;
 }
 
-button:hover {
-    background-color: grey;
+.palletConfig {
+    font-family: Bahnschrift;
+    background-color: white;
+    display: inline;
+    font-size: 15px;
+    padding-top: 10px;
+    padding-bottom:10px;
+    border-radius: 10px;
 }
 
-#createbox {
-    width: 30%;
+.createbox {
+    width: 40%;
     background-color: white;
     border-style: solid;
     border-width: 5px;

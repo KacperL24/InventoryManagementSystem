@@ -28,8 +28,8 @@ public class ItemController {
     }
 
     @PostMapping("/home/newitem")
-    public String newItem(@RequestParam Long code, @RequestParam String name, @RequestParam float weight) {
-        Item a = new Item(code, name, weight);
+    public String newItem(@RequestParam String name, @RequestParam float weight) {
+        Item a = new Item(name, weight);
         itemRepo.save(a);
         return "redirect:/home/newitem";
     }

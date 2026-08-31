@@ -5,30 +5,29 @@ import jakarta.persistence.*;
 @Entity
 public class Pallet {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
     private String id;
 
     @ManyToOne
     @JoinColumn(name = "item_code")
     private Item item;
     private String location;
-    private float totalWeight; // Quantity will be measured in weight.
+    private int quantity;
 
     protected Pallet() {} // Required but not used.
 
-    public Pallet(String id, Item item, String location, float totalWeight) {
+    public Pallet(String id, Item item, String location, int quantity) {
         this.id = id;
         this.item = item;
         this.location = location;
-        this.totalWeight = totalWeight;
+        this.quantity = quantity;
     }
 
     public void setLocation(String location) {
         this.location = location;
     }
 
-    public void setTotalWeight(float totalWeight) {
-        this.totalWeight = totalWeight;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     public String getId() {
@@ -43,7 +42,7 @@ public class Pallet {
         return location;
     }
 
-    public float getTotalWeight() {
-        return totalWeight;
+    public float getQuantity() {
+        return quantity;
     }
 }

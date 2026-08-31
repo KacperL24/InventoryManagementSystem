@@ -14,9 +14,12 @@
 <button onclick="window.location.href='/home'">GO BACK</button>
 
 <div style="display: flex; justify-content: center">
-  <div id="createbox" style="text-align: center">
+  <div class="createbox" style="text-align: center">
     <h3>ADD NEW PALLET</h3>
     <form action="/home/newpallet" method="POST" autocomplete="off">
+      <p>Pallet Code:
+        <input type="text" name="id" required></p>
+
       <p>Item:
         <select name="itemId">
           <option th:each="item : ${items}"
@@ -27,8 +30,8 @@
       <p>Location:
         <input type="text" name="location" required></p>
 
-      <p>Total Weight (KG):
-        <input type="number" step="0.01" name="weight" required></p>
+      <p>Quantity:
+        <input type="number" step="1" name="quantity" required></p>
 
       <input type="submit" value="SUBMIT">
     </form>

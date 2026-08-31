@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 @Entity
 public class Item {
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long code; // Unique Identifier
 
     private String name;
@@ -12,8 +13,7 @@ public class Item {
 
     protected Item() {} // Required but not used.
 
-    public Item(Long code, String name, float weight) {
-        this.code = code;
+    public Item(String name, float weight) {
         this.name = name;
         this.weight = weight;
     }

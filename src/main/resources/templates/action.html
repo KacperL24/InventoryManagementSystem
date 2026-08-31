@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>INVENTORY MANAGEMENT SYSTEM</h1>
+</header>
+
+<div style="display: flex; justify-content: center">
+    <div class="createbox" style="text-align: center" th:if="${function == 'requestDelete'}">
+        <h3>DELETE</h3>
+
+        <p th:text="'Are you sure you want to delete pallet number ' + ${pallet.id}"></p>
+        <button th:data-url="@{/home/pallets/action(function='delete', id=${pallet.id}, quantity=0)}"
+                onclick="window.location.href=this.dataset.url" class="palletConfig" style="background-color: #ff7b63">Delete</button>
+        <button onclick="window.location.href='/home/pallets'" class="palletConfig" style="background-color: white">Go back</button>
+    </div>
+
+
+    <div class="createbox" style="text-align: center" th:if="${function == 'requestDetails'}">
+        <h3>Details</h3>
+
+        <ul>
+            <li th:text="'Pallet Code: ' + ${pallet.id}"></li>
+            <li th:text="'Pallet Location: ' + ${pallet.location}"></li>
+
+            <li th:text="'Item Code: ' + ${pallet.getItem().code}"></li>
+            <li th:text="'Item Name: ' + ${pallet.getItem().name}"></li>
+            <li th:text="'Item Weight: ' + ${pallet.getItem().weight}"></li>
+        </ul>
+
+        <button onclick="window.location.href='/home/pallets'" class="palletConfig" style="background-color: white">Go back</button>
+    </div>
+
+
+    <div class="createbox" style="text-align: center" th:if="${function == 'requestQuantity'}">
+        <h3>Set Quantity</h3>
+
+        <form action="/home/pallets/action" method="GET" autocomplete="off">
+            <input type="hidden" name="function" value="setQuantity">
+            <input type="hidden" name="id" th:value="${pallet.id}">
+
+            <p th:text="'Set quantity from ' + ${pallet.quantity} + ' to: '"></p>
+            <input type="number" step="1" name="quantity" required>
+
+            <input type="submit" value="UPDATE QUANTITY">
+        </form>
+
+        <button onclick="window.location.href='/home/pallets'" class="palletConfig" style="background-color: white">Go back</button>
+    </div>
+
+
+    <div class="createbox" style="text-align: center" th:if="${function == 'requestLocation'}">
+        <h3>Set Location</h3>
+
+        <form action="/home/pallets/action" method="GET" autocomplete="off">
+            <input type="hidden" name="function" value="setLocation">
+            <input type="hidden" name="id" th:value="${pallet.id}">
+
+            <p th:text="'Set location from ' + ${pallet.location} + ' to: '"></p>
+            <input type="text" name="location" required>
+
+            <input type="submit" value="UPDATE LOCATION">
+        </form>
+
+        <button onclick="window.location.href='/home/pallets'" class="palletConfig" style="background-color: white">Go back</button>
+    </div>
+</div>
+</body>
+</html>
