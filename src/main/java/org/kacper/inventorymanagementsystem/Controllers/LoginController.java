@@ -26,7 +26,7 @@ public class LoginController {
 
     @GetMapping()
     public String index() {
-        if (currentUser != null) {return "redirect:/home";}
+        if (currentUser.getUser() != null) {return "redirect:/home";}
         return "index";
     }
 

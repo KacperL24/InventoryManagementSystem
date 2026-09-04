@@ -2,6 +2,7 @@ package org.kacper.inventorymanagementsystem.Controllers;
 
 import org.kacper.inventorymanagementsystem.CurrentUser;
 import org.kacper.inventorymanagementsystem.Entities.Item;
+import org.kacper.inventorymanagementsystem.Entities.Log;
 import org.kacper.inventorymanagementsystem.Entities.Pallet;
 import org.kacper.inventorymanagementsystem.Entities.UserProfile;
 import org.kacper.inventorymanagementsystem.Repositories.*;
@@ -16,12 +17,14 @@ public class PalletController {
     private final ItemRepository itemRepo;
     private final UserRepository userRepo;
     private final PalletRepository palletRepo;
+    private final LogRepository logRepo;
     private CurrentUser currentUser;
 
-    public PalletController(ItemRepository itemRepo, UserRepository userRepo, PalletRepository palletRepo, CurrentUser currentUser) {
+    public PalletController(ItemRepository itemRepo, UserRepository userRepo, PalletRepository palletRepo, LogRepository logRepo, CurrentUser currentUser) {
         this.itemRepo = itemRepo;
         this.userRepo = userRepo;
         this.palletRepo = palletRepo;
+        this.logRepo = logRepo;
         this.currentUser = currentUser;
 
         itemRepo.save(new Item("Oat Flour", 25));
@@ -46,7 +49,9 @@ public class PalletController {
         model.addAttribute("items", items);
 
         Item chosenItem = itemRepo.findById(itemId).get();
-        palletRepo.save(new Pallet(id, chosenItem, location, quantity));
+        Pallet newPallet = new Pallet(id, chosenItem, location, quantity);
+        palletRepo.save(newPallet);
+        logRepo.save(new Log((currentUser.getUser()), newPallet.getId(),"CREATED PALLET " + newPallet.getId().toString()));
 
         return "redirect:/home/newpallet";
     }
@@ -79,16 +84,21 @@ public class PalletController {
         }
 
         if (function.equals("delete")) {
+            logRepo.save(new Log((currentUser.getUser()), palletRepo.findById(id).get().getId(),"DELETE"));
             palletRepo.deleteById(id);
         }
         if (function.equals("setQuantity")) {
+            int prevQuantity = quantity;
             Pallet pallet = palletRepo.getById(id);
             pallet.setQuantity(quantity);
+            logRepo.save(new Log((currentUser.getUser()), palletRepo.findById(id).get().getId(),"QUANTITY: " + Integer.toString(prevQuantity) + " TO " + Integer.toString(quantity)));
             palletRepo.save(pallet);
         }
         if (function.equals("setLocation")) {
+            String prevLocation = location;
             Pallet pallet = palletRepo.getById(id);
             pallet.setLocation(location);
+            logRepo.save(new Log((currentUser.getUser()), palletRepo.findById(id).get().getId(),"LOCATION: " + prevLocation + " TO " + location));
             palletRepo.save(pallet);
         }
 

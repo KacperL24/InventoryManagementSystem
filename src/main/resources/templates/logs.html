@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+  <h1>INVENTORY MANAGEMENT SYSTEM</h1>
+</header>
+
+<button onclick="window.location.href='/home'">GO BACK</button>
+
+<div style="display: flex; justify-content: center">
+  <div class="createbox" style="text-align: center">
+    <h3>AVAILABLE PALLETS</h3>
+
+    <table>
+      <thead>
+      <tr>
+          <th>Log Number</th>
+          <th>Recipient</th>
+          <th>Action Taken</th>
+          <th>Item Affected</th>
+          <th>Timestamp</th>
+      </tr>
+      </thead>
+`
+      <tbody>
+      <tr th:each="log : ${logs}">
+          <td th:text="${log.id}"></td>
+          <td th:text="${log.recipient.username}"></td>
+          <td th:text="${log.message}"></td>
+          <td th:text="${log.palletCode}"></td>
+          <td th:text="${log.date}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
